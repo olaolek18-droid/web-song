@@ -1,5 +1,10 @@
 {
   "name": "songcraft",
   "private": true,
-  "version": "1.0.0"
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'static site, no build needed'",
+    "start": "npx serve . -s -l 3000"
+  }
 }
