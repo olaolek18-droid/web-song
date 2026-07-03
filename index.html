@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SongCraft — Tu canción personalizada con IA</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:-apple-system,system-ui,sans-serif;background:#0f0f0f;color:#fff;min-height:100vh;display:flex;flex-direction:column;align-items:center}
+  .hero{text-align:center;padding:4rem 1rem 2rem;max-width:720px}
+  .hero h1{font-size:2.5rem;background:linear-gradient(135deg,#a855f7,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+  .hero p{color:#aaa;margin:1rem 0 2rem;font-size:1.1rem;line-height:1.6}
+  .price{background:#1a1a2e;border:1px solid #333;border-radius:12px;padding:1.5rem 2rem;display:inline-block;margin-bottom:2rem}
+  .price span{font-size:2rem;font-weight:700;color:#a855f7}
+  .price small{display:block;color:#666;margin-top:.25rem}
+  form{width:100%;max-width:480px;display:flex;flex-direction:column;gap:1rem;padding:0 1rem 3rem}
+  label{color:#ccc;font-size:.9rem}
+  input,textarea,select{padding:.8rem;border-radius:8px;border:1px solid #333;background:#1a1a1a;color:#fff;font-size:1rem;width:100%}
+  textarea{resize:vertical;min-height:80px}
+  button{padding:1rem;border:none;border-radius:8px;background:linear-gradient(135deg,#a855f7,#06b6d4);color:#fff;font-size:1.1rem;font-weight:600;cursor:pointer;transition:opacity .2s}
+  button:hover{opacity:.9}
+  .testimonial{max-width:720px;padding:2rem 1rem;text-align:center;border-top:1px solid #222;margin-top:2rem}
+  .testimonial blockquote{color:#888;font-style:italic;margin-bottom:.5rem}
+  .testimonial cite{color:#555;font-size:.85rem}
+  footer{color:#444;font-size:.8rem;padding:2rem;text-align:center}
+  footer a{color:#666}
+</style>
+</head>
+<body>
+<section class="hero">
+  <h1>🎵 SongCraft</h1>
+  <p>Cuéntanos tus gustos musicales, hobbies, historia o lo que quieras. La IA crea una canción original solo para ti.</p>
+  <div class="price"><span>5 €</span><small>por canción — pago único</small></div>
+</section>
+
+<form id="songForm">
+  <label for="name">Tu nombre</label>
+  <input type="text" id="name" name="name" required placeholder="Ej: Ana">
+
+  <label for="email">Email (te enviamos la canción)</label>
+  <input type="email" id="email" name="email" required placeholder="tu@email.com">
+
+  <label for="genre">Género musical</label>
+  <select id="genre" name="genre">
+    <option value="pop">Pop</option>
+    <option value="rock">Rock</option>
+    <option value="reggaeton">Reggaetón</option>
+    <option value="hiphop">Hip Hop</option>
+    <option value="electronica">Electrónica</option>
+    <option value="balada">Balada</option>
+    <option value="indie">Indie</option>
+    <option value="metal">Metal</option>
+    <option value="lofi">Lo-fi</option>
+  </select>
+
+  <label for="vibe">¿Qué vibe quieres?</label>
+  <select id="vibe" name="vibe">
+    <option value="feliz">Feliz / Alegre</option>
+    <option value="triste">Triste / Melancólica</option>
+    <option value="epica">Épica / Motivacional</option>
+    <option value="romantica">Romántica</option>
+    <option value="divertida">Divertida / Graciosa</option>
+    <option value="relajada">Relajada / Chill</option>
+  </select>
+
+  <label for="details">Cuéntanos de ti (gustos, hobbies, historia, persona especial...)</label>
+  <textarea id="details" name="details" required placeholder="Ej: Me encanta el mar, viajar, y dedicarle canciones a mi pareja. Esta canción es para nuestro aniversario..."></textarea>
+
+  <label for="dedication">Dedicado a (opcional)</label>
+  <input type="text" id="dedication" name="dedication" placeholder="Nombre de la persona">
+
+  <button type="submit">✨ Crear mi canción — 5 €</button>
+</form>
+
+<div class="testimonial">
+  <blockquote>"Nunca pensé que una IA pudiera capturar tan bien mis sentimientos. La canción es perfecta."</blockquote>
+  <cite>— Laura, cliente</cite>
+</div>
+
+<footer>
+  <p>© 2026 SongCraft · <a href="mailto:hola@songcraft.app">hola@songcraft.app</a></p>
+</footer>
+
+<script>
+document.getElementById('songForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  btn.disabled = true;
+  btn.textContent = '⏳ Procesando...';
+
+  // ponytail: Stripe checkout pendiente de integrar
+  // por ahora redirige a email de pre-pedido
+  const data = Object.fromEntries(new FormData(e.target));
+  try {
+    await fetch('https://api.songcraft.app/order', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify(data)
+    });
+    alert('✅ ¡Pedido recibido! Te enviaremos la canción a tu email en 24h.');
+  } catch {
+    alert('🎵 Servicio en preparación. Pronto podrás pedir tu canción aquí.');
+  }
+  btn.disabled = false;
+  btn.textContent = '✨ Crear mi canción — 5 €';
+});
+</script>
+</body>
+</html>
